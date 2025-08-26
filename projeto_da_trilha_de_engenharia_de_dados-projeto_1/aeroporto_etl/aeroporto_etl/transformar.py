@@ -1,4 +1,4 @@
-from datetime import datetime, UTC, timezone
+from datetime import datetime, timezone
 
 
 def atributos_para_dict(flight, lista_atributos):
@@ -25,7 +25,7 @@ def atributos_data_para_dict(flight, lista_atributos):
         
         resultados[atributo] = data
 
-    return resultados
+        return resultados
 
 
 def transformar_flights(flights_paginas):

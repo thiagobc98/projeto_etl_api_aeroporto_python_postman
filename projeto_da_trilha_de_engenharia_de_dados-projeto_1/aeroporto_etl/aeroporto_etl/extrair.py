@@ -16,12 +16,17 @@ logging.basicConfig(filename=os.path.join(str(Path.home()), "aeroporto.log"),
 logger = logging.getLogger()
 logger.setLevel(logging.DEBUG)
 
+from dotenv import load_dotenv
+load_dotenv()
+
+
 def get_endpoint(endpoint, endpoint_id=None, params=None):
 
     headers = {
+        "accept": os.getenv("ACCEPT"),
         "app_id": os.getenv("APP_ID"),
         "app_key": os.getenv("APP_KEY"),
-        "resourceversion": "v4",
+        "ResourceVersion": "v4"
     }
 
     url = BASE_URL + endpoint
@@ -123,3 +128,7 @@ def get_destinations():
 
 def get_destinations_por_iata(iata):
     return get_endpoint(endpoint="destinations", endpoint_id=iata)
+
+if __name__ == "__main__":
+    resultado = get_flight_por_id("141946320887159158")
+    print(resultado)
